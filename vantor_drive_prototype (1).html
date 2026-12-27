@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#0b0c0f">
+<title>VANTOR DRIVE | Your Digital Garage</title>
+<style>
+:root{--bg:#090a0d;--panel:#12151b;--panel2:#191d25;--line:#292e38;--muted:#9299a6;--text:#f4f5f7;--red:#e32636;--red2:#ff4352;--green:#55c58a;--gold:#d5b36b}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 75% -15%,#351017 0,transparent 35%),var(--bg);color:var(--text);font:14px/1.5 Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,sans-serif}
+button,input,select{font:inherit}button{cursor:pointer}.app{display:grid;grid-template-columns:248px 1fr;min-height:100vh}
+.sidebar{background:#0d0f13;border-right:1px solid var(--line);padding:26px 17px;display:flex;flex-direction:column;gap:28px}
+.brand{font-size:25px;font-weight:900;letter-spacing:3px;padding:0 12px}.brand span{color:var(--red2)}.brand small{display:block;color:#777f8c;font-size:9px;letter-spacing:3px;font-weight:700;margin-top:-3px}
+.nav-label{color:#626a77;font-size:10px;font-weight:800;letter-spacing:1.8px;padding:0 12px;margin-bottom:8px}
+.nav{display:grid;gap:5px}.nav button{border:0;background:transparent;color:#aeb4bf;text-align:left;padding:11px 12px;border-radius:9px;display:flex;gap:12px;align-items:center}.nav button:hover,.nav button.active{background:#241419;color:white}.nav button.active{box-shadow:inset 3px 0 var(--red)}.ico{width:18px;text-align:center;color:#e64a57}
+.side-bottom{margin-top:auto;border:1px solid var(--line);border-radius:12px;padding:14px;background:linear-gradient(145deg,#171a21,#101216)}.side-bottom b{display:block;margin-bottom:5px}.side-bottom p{margin:0;color:var(--muted);font-size:12px}
+.main{min-width:0}.topbar{height:76px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 34px;background:#0b0d11cc;backdrop-filter:blur(14px);position:sticky;top:0;z-index:5}
+.crumb{color:var(--muted);font-size:12px}.crumb strong{color:white}.top-actions{display:flex;align-items:center;gap:12px}.status{font-size:11px;color:#a7b1bc;border:1px solid var(--line);padding:7px 10px;border-radius:30px}.dot{display:inline-block;width:6px;height:6px;background:var(--green);border-radius:50%;margin-right:6px}
+.avatar{width:34px;height:34px;border-radius:50%;background:#382027;border:1px solid #73303a;display:grid;place-items:center;font-weight:800}
+.content{padding:32px 36px 60px;max-width:1500px;margin:auto}.page-head{display:flex;justify-content:space-between;gap:20px;align-items:flex-end;margin-bottom:26px}.eyebrow{font-size:10px;color:var(--red2);font-weight:900;letter-spacing:2.4px}.page-head h1{font-size:30px;line-height:1.15;margin:7px 0 5px;letter-spacing:-.8px}.sub{color:var(--muted);margin:0}.btn{border:1px solid #3a414d;background:#1a1e26;color:white;padding:10px 15px;border-radius:8px;font-weight:700}.btn:hover{border-color:#737e8d}.btn.primary{background:var(--red);border-color:var(--red);box-shadow:0 6px 22px #e326362c}.btn.primary:hover{background:#ff3445}.btn.small{padding:7px 10px;font-size:12px}
+.grid{display:grid;gap:16px}.stats{grid-template-columns:repeat(4,minmax(0,1fr));margin-bottom:18px}.card{background:linear-gradient(145deg,#171b23,#111419);border:1px solid var(--line);border-radius:13px;padding:18px;min-width:0}.stat-top{display:flex;justify-content:space-between;color:var(--muted);font-size:11px;font-weight:700;letter-spacing:.6px}.stat-icon{color:var(--red2);font-size:16px}.stat-value{font-size:27px;font-weight:800;letter-spacing:-.7px;margin:12px 0 2px}.stat-foot{color:#7f8794;font-size:11px}.layout{grid-template-columns:minmax(0,1.65fr) minmax(280px,.9fr)}.section-title{display:flex;justify-content:space-between;align-items:center;margin-bottom:15px}.section-title h2{font-size:15px;margin:0}.section-title span{font-size:11px;color:var(--muted)}
+.vehicle-card{overflow:hidden;padding:0}.vehicle-art{height:190px;position:relative;background:linear-gradient(120deg,#272a30,#15171d 55%,#39151c);display:flex;align-items:center;justify-content:center;overflow:hidden}.vehicle-art:before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(135deg,transparent 0 8px,#ffffff05 8px 10px)}.vehicle-art svg{width:90%;max-width:520px;position:relative;filter:drop-shadow(0 16px 13px #0009)}.vehicle-tag{position:absolute;top:14px;left:16px;background:#0b0d11b8;border:1px solid #ffffff20;border-radius:5px;padding:5px 8px;font-size:9px;letter-spacing:1.2px;font-weight:800}.vehicle-info{padding:17px 19px}.vehicle-name{font-size:18px;font-weight:800}.vehicle-meta{color:var(--muted);font-size:11px;margin-top:3px}.vehicle-bottom{display:flex;justify-content:space-between;align-items:center;margin-top:16px;padding-top:13px;border-top:1px solid var(--line)}.pill{font-size:10px;border-radius:30px;padding:5px 9px;background:#173024;color:#80d9a8}.pill.warn{background:#382a16;color:#f0c77c}
+.activity{display:grid;gap:0}.activity-row{display:flex;gap:12px;padding:13px 0;border-bottom:1px solid var(--line)}.activity-row:last-child{border:0}.activity-mark{width:30px;height:30px;border-radius:8px;background:#2b171c;color:#ff6b77;display:grid;place-items:center;flex:none}.activity-row b{display:block;font-size:12px}.activity-row small{color:var(--muted);font-size:10px}.activity-cost{margin-left:auto;font-weight:700;font-size:12px;white-space:nowrap}
+.quick-grid{grid-template-columns:repeat(3,1fr)}.quick{border:1px solid var(--line);border-radius:10px;background:#151920;padding:14px;text-align:left;color:white}.quick:hover{border-color:#a33b47;background:#21171c}.quick span{display:block;font-size:20px;color:var(--red2);margin-bottom:7px}.quick b{font-size:12px}.quick small{display:block;color:var(--muted);font-size:10px;margin-top:3px}
+.table-wrap{overflow:auto}.table{width:100%;border-collapse:collapse;min-width:540px}.table th{text-align:left;color:#7e8794;font-size:10px;letter-spacing:1px;padding:12px;border-bottom:1px solid var(--line)}.table td{padding:14px 12px;border-bottom:1px solid #242a33;font-size:12px}.table tr:last-child td{border:0}.muted{color:var(--muted)}
+.page{display:none}.page.active{display:block}
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:13px}.field{display:grid;gap:6px}.field label{font-size:11px;color:#aab1bc}.field input,.field select{background:#0d1015;border:1px solid #343b47;color:white;border-radius:8px;padding:11px;outline:none;width:100%}.field input:focus,.field select:focus{border-color:var(--red2)}.form-actions{display:flex;justify-content:flex-end;gap:9px;margin-top:17px}
+.empty{padding:35px;text-align:center;color:var(--muted)}.notice{border:1px solid #5c4723;background:#211b11;color:#e6ca8d;padding:12px 14px;border-radius:9px;font-size:11px;margin-bottom:18px}
+.toast{position:fixed;bottom:22px;right:22px;background:#202630;border:1px solid #424b58;color:white;padding:12px 16px;border-radius:9px;box-shadow:0 12px 35px #0008;opacity:0;transform:translateY(8px);transition:.2s;pointer-events:none;z-index:20}.toast.show{opacity:1;transform:translateY(0)}
+.modal-back{display:none;position:fixed;inset:0;background:#000b;z-index:10;align-items:center;justify-content:center;padding:18px}.modal-back.show{display:flex}.modal{width:min(520px,100%);background:#151920;border:1px solid #3a414c;border-radius:15px;padding:22px;box-shadow:0 25px 80px #000a}.modal h2{margin:0 0 5px}.modal p{color:var(--muted);font-size:12px;margin:0 0 18px}
+.mobile-menu{display:none}
+@media(max-width:1000px){.stats{grid-template-columns:repeat(2,1fr)}.layout{grid-template-columns:1fr}.content{padding:25px 22px}}
+@media(max-width:700px){.app{grid-template-columns:1fr}.sidebar{position:fixed;z-index:15;inset:0 auto 0 0;width:260px;transform:translateX(-105%);transition:.22s;box-shadow:20px 0 60px #0008}.sidebar.open{transform:translateX(0)}.topbar{height:64px;padding:0 17px}.mobile-menu{display:inline-flex}.content{padding:22px 15px 45px}.page-head{align-items:flex-start;flex-direction:column}.page-head h1{font-size:25px}.stats{gap:10px}.card{padding:14px}.stat-value{font-size:23px}.quick-grid{grid-template-columns:1fr 1fr}.vehicle-art{height:155px}.status{display:none}.form-grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="app">
+<aside class="sidebar" id="sidebar">
+  <div class="brand">VANTOR<span>.</span><small>DRIVE / OWNERSHIP, REFINED</small></div>
+  <div><div class="nav-label">WORKSPACE</div><nav class="nav">
+    <button class="active" data-page="dashboard"><span class="ico">◫</span> Dashboard</button>
+    <button data-page="garage"><span class="ico">▣</span> My Garage</button>
+    <button data-page="maintenance"><span class="ico">⚙</span> Maintenance</button>
+    <button data-page="fuel"><span class="ico">⛽</span> Fuel Log</button>
+    <button data-page="expenses"><span class="ico">↗</span> Expenses</button>
+    <button data-page="documents"><span class="ico">▤</span> Documents</button>
+    <button data-page="analytics"><span class="ico">▥</span> Analytics</button>
+  </nav></div>
+  <div class="side-bottom"><b>VANTOR DRIVE</b><p>Your vehicles. Your records. One intelligent garage.</p></div>
+</aside>
+<main class="main">
+<header class="topbar">
+  <div style="display:flex;align-items:center;gap:12px"><button class="btn small mobile-menu" id="menuBtn">☰</button><div class="crumb">WORKSPACE&nbsp; / &nbsp;<strong id="crumb">Dashboard</strong></div></div>
+  <div class="top-actions"><span class="status"><i class="dot"></i> LOCAL DEMO</span><div class="avatar">V</div></div>
+</header>
+<div class="content">
+<section class="page active" id="page-dashboard">
+  <div class="page-head"><div><div class="eyebrow">SATURDAY, YOUR GARAGE AWAITS</div><h1>Good afternoon.</h1><p class="sub">A clear view of everything that keeps you moving.</p></div><button class="btn primary" onclick="openModal('vehicle')">＋ Add vehicle</button></div>
+  <div class="grid stats">
+    <div class="card"><div class="stat-top">TOTAL VEHICLES <span class="stat-icon">▣</span></div><div class="stat-value" id="statVehicles">01</div><div class="stat-foot">In your digital garage</div></div>
+    <div class="card"><div class="stat-top">MONTHLY SPEND <span class="stat-icon">↗</span></div><div class="stat-value" id="statSpend">KD 0.00</div><div class="stat-foot">Recorded this month</div></div>
+    <div class="card"><div class="stat-top">FUEL ENTRIES <span class="stat-icon">⛽</span></div><div class="stat-value" id="statFuel">00</div><div class="stat-foot">Fuel-ups logged</div></div>
+    <div class="card"><div class="stat-top">SERVICE ITEMS <span class="stat-icon">⚙</span></div><div class="stat-value" id="statService">00</div><div class="stat-foot">Maintenance records</div></div>
+  </div>
+  <div class="grid layout">
+    <div class="grid" style="align-content:start">
+      <div class="card vehicle-card"><div class="vehicle-art"><span class="vehicle-tag">FEATURED VEHICLE / 001</span>
+      <svg viewBox="0 0 650 210" aria-label="Illustration of a sport utility vehicle"><defs><linearGradient id="carpaint" x1="0" x2="1"><stop stop-color="#aeb5bf"/><stop offset=".35" stop-color="#3d424b"/><stop offset=".7" stop-color="#171a20"/><stop offset="1" stop-color="#777e89"/></linearGradient></defs><path d="M75 135 L105 108 Q128 99 178 94 L240 45 Q260 30 302 30 L432 33 Q462 34 483 62 L535 103 Q574 111 590 133 L590 157 L55 157 L55 143Z" fill="url(#carpaint)" stroke="#c0c5ce" stroke-width="2"/><path d="M190 91 L251 49 Q265 40 300 40 L348 41 L348 92Z" fill="#141b25" stroke="#7d8794" stroke-width="2"/><path d="M360 41 L430 43 Q452 44 468 68 L490 93 L360 92Z" fill="#111a24" stroke="#7d8794" stroke-width="2"/><path d="M77 135 Q200 122 310 128 Q475 126 585 137" fill="none" stroke="#d5d9df" stroke-width="2" opacity=".55"/><path d="M55 143 L590 143 L580 163 L78 163Z" fill="#111318"/><path d="M82 119 L125 111 L119 127 L72 135Z" fill="#dce6ef"/><path d="M530 113 L575 128 L584 139 L534 134Z" fill="#e32636"/><circle cx="174" cy="157" r="33" fill="#090a0d" stroke="#777f8c" stroke-width="5"/><circle cx="174" cy="157" r="17" fill="#252b34" stroke="#c0c5ce" stroke-width="3"/><circle cx="485" cy="157" r="33" fill="#090a0d" stroke="#777f8c" stroke-width="5"/><circle cx="485" cy="157" r="17" fill="#252b34" stroke="#c0c5ce" stroke-width="3"/><path d="M144 157h60 M455 157h60 M174 127v60 M485 127v60" stroke="#8b929d" stroke-width="2"/></svg>
+      </div><div class="vehicle-info"><div class="vehicle-name" id="featuredName">2016 GMC Yukon SLE</div><div class="vehicle-meta" id="featuredMeta">SUV · Add your registration and mileage details</div><div class="vehicle-bottom"><span class="pill">● GARAGE ACTIVE</span><button class="btn small" onclick="navigate('garage')">View vehicle →</button></div></div></div>
+      <div class="card"><div class="section-title"><h2>Quick actions</h2><span>SHORTCUTS</span></div><div class="grid quick-grid">
+        <button class="quick" onclick="openModal('maintenance')"><span>⚙</span><b>Log maintenance</b><small>Record a service</small></button>
+        <button class="quick" onclick="openModal('fuel')"><span>⛽</span><b>Add fuel entry</b><small>Track a fill-up</small></button>
+        <button class="quick" onclick="openModal('expense')"><span>＋</span><b>Record expense</b><small>Track ownership cost</small></button>
+      </div></div>
+    </div>
+    <div class="card"><div class="section-title"><h2>Recent activity</h2><span id="activityCount">LATEST RECORDS</span></div><div class="activity" id="activity"><div class="empty">Your activity will appear here as you add records.</div></div></div>
+  </div>
+</section>
+<section class="page" id="page-garage">
+  <div class="page-head"><div><div class="eyebrow">YOUR COLLECTION</div><h1>My Garage</h1><p class="sub">Every vehicle, one organised home.</p></div><button class="btn primary" onclick="openModal('vehicle')">＋ Add vehicle</button></div>
+  <div class="card"><div class="section-title"><h2>Registered vehicles</h2><span id="garageCount">01 VEHICLE</span></div><div class="table-wrap"><table class="table"><thead><tr><th>VEHICLE</th><th>YEAR</th><th>TYPE</th><th>ODOMETER</th><th>STATUS</th></tr></thead><tbody id="garageRows"></tbody></table></div></div>
+</section>
+<section class="page" id="page-maintenance">
+  <div class="page-head"><div><div class="eyebrow">CARE & CONDITION</div><h1>Maintenance</h1><p class="sub">Keep a dependable record of every service.</p></div><button class="btn primary" onclick="openModal('maintenance')">＋ Log service</button></div>
+  <div class="card"><div class="section-title"><h2>Service history</h2><span>ALL RECORDS</span></div><div class="table-wrap"><table class="table"><thead><tr><th>DATE</th><th>VEHICLE</th><th>SERVICE</th><th>ODOMETER</th><th>COST</th></tr></thead><tbody id="maintenanceRows"></tbody></table></div></div>
+</section>
+<section class="page" id="page-fuel">
+  <div class="page-head"><div><div class="eyebrow">EFFICIENCY & USAGE</div><h1>Fuel Log</h1><p class="sub">Build a useful history of your fuel spending.</p></div><button class="btn primary" onclick="openModal('fuel')">＋ Add fuel entry</button></div>
+  <div class="card"><div class="section-title"><h2>Fuel history</h2><span>ALL FILL-UPS</span></div><div class="table-wrap"><table class="table"><thead><tr><th>DATE</th><th>VEHICLE</th><th>LITRES</th><th>PRICE / L</th><th>TOTAL</th></tr></thead><tbody id="fuelRows"></tbody></table></div></div>
+</section>
+<section class="page" id="page-expenses">
+  <div class="page-head"><div><div class="eyebrow">COST OF OWNERSHIP</div><h1>Expenses</h1><p class="sub">Understand what your vehicles really cost.</p></div><button class="btn primary" onclick="openModal('expense')">＋ Add expense</button></div>
+  <div class="card"><div class="section-title"><h2>Expense ledger</h2><span>ALL ENTRIES</span></div><div class="table-wrap"><table class="table"><thead><tr><th>DATE</th><th>VEHICLE</th><th>CATEGORY</th><th>DESCRIPTION</th><th>AMOUNT</th></tr></thead><tbody id="expenseRows"></tbody></table></div></div>
+</section>
+<section class="page" id="page-documents">
+  <div class="page-head"><div><div class="eyebrow">IMPORTANT INFORMATION</div><h1>Documents</h1><p class="sub">A home for your vehicle's essential dates and details.</p></div></div>
+  <div class="notice">Prototype note: this demo does not upload or securely store documents. Do not enter real policy numbers or upload sensitive documents yet.</div>
+  <div class="card"><h2 style="margin-top:0">Document checklist</h2><div id="docList" class="activity"></div></div>
+</section>
+<section class="page" id="page-analytics">
+  <div class="page-head"><div><div class="eyebrow">THE BIGGER PICTURE</div><h1>Analytics</h1><p class="sub">A simple snapshot of your recorded ownership costs.</p></div></div>
+  <div class="grid stats"><div class="card"><div class="stat-top">TOTAL RECORDED SPEND</div><div class="stat-value" id="totalSpend">KD 0.00</div></div><div class="card"><div class="stat-top">AVERAGE FUEL ENTRY</div><div class="stat-value" id="avgFuel">KD 0.00</div></div></div>
+  <div class="card"><div class="section-title"><h2>Spending by category</h2><span>BASED ON YOUR ENTRIES</span></div><div id="categoryBars" class="activity"><div class="empty">Add expenses to see your breakdown.</div></div></div>
+</section>
+</div></main></div>
+<div class="modal-back" id="modalBack"><div class="modal"><div style="display:flex;justify-content:space-between;align-items:start"><div><div class="eyebrow">VANTOR / NEW RECORD</div><h2 id="modalTitle">Add vehicle</h2><p id="modalDesc">Add a vehicle to your digital garage.</p></div><button class="btn small" onclick="closeModal()">✕</button></div><form id="recordForm"><div id="formFields" class="form-grid"></div><div class="form-actions"><button type="button" class="btn" onclick="closeModal()">Cancel</button><button class="btn primary" type="submit">Save record</button></div></form></div></div>
+<div class="toast" id="toast">Saved successfully</div>
+<script>
+const store={vehicles:[{name:"GMC Yukon SLE",year:"2016",type:"SUV",odometer:"",make:"GMC"}],maintenance:[],fuel:[],expenses:[]};
+let currentType="";
+const $=id=>document.getElementById(id);
+const money=n=>"KD "+Number(n||0).toFixed(2);
+const dateNow=()=>new Date().toISOString().slice(0,10);
+function navigate(page){document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));$("page-"+page).classList.add("active");document.querySelectorAll(".nav button").forEach(b=>b.classList.toggle("active",b.dataset.page===page));$("crumb").textContent=page[0].toUpperCase()+page.slice(1);$("sidebar").classList.remove("open");render()}
+document.querySelectorAll(".nav button").forEach(b=>b.addEventListener("click",()=>navigate(b.dataset.page)));
+$("menuBtn").addEventListener("click",()=>$("sidebar").classList.toggle("open"));
+function field(label,name,type="text",placeholder="",required=true){return `<div class="field"><label>${label}</label><input name="${name}" type="${type}" placeholder="${placeholder}" ${required?"required":""}></div>`}
+function selectField(label,name,opts){return `<div class="field"><label>${label}</label><select name="${name}">${opts.map(o=>`<option>${o}</option>`).join("")}</select></div>`}
+function openModal(type){currentType=type;const configs={
+vehicle:{title:"Add a vehicle",desc:"Create a new profile in your garage.",fields:field("VEHICLE NAME","name","text","e.g. Toyota Land Cruiser")+field("YEAR","year","number","2022")+field("MAKE","make","text","Toyota")+selectField("VEHICLE TYPE","type",["SUV","Sedan","Coupe","Hatchback","Pickup","Motorcycle","Other"])+field("ODOMETER (KM)","odometer","number","e.g. 45000",false)},
+maintenance:{title:"Log maintenance",desc:"Add a service to your vehicle history.",fields:selectField("VEHICLE","vehicle",store.vehicles.map(v=>v.name))+field("SERVICE","service","text","e.g. Oil and filter change")+field("DATE","date","date",dateNow())+field("ODOMETER (KM)","odometer","number","e.g. 45000",false)+field("COST (KD)","cost","number","0.000")},
+fuel:{title:"Add fuel entry",desc:"Record a fill-up and its cost.",fields:selectField("VEHICLE","vehicle",store.vehicles.map(v=>v.name))+field("DATE","date","date",dateNow())+field("LITRES","litres","number","e.g. 55")+field("PRICE PER LITRE (KD)","price","number","0.100")},
+expense:{title:"Record an expense",desc:"Capture another cost of ownership.",fields:selectField("VEHICLE","vehicle",store.vehicles.map(v=>v.name))+selectField("CATEGORY","category",["Insurance","Registration","Repair","Cleaning","Parts","Other"])+field("DESCRIPTION","description","text","What was it for?")+field("DATE","date","date",dateNow())+field("AMOUNT (KD)","amount","number","0.000")}
+};const c=configs[type];$("modalTitle").textContent=c.title;$("modalDesc").textContent=c.desc;$("formFields").innerHTML=c.fields;$("modalBack").classList.add("show");}
+function closeModal(){$("modalBack").classList.remove("show")}
+$("modalBack").addEventListener("click",e=>{if(e.target===$("modalBack"))closeModal()});
+$("recordForm").addEventListener("submit",e=>{e.preventDefault();const d=Object.fromEntries(new FormData(e.target).entries());if(currentType==="vehicle")store.vehicles.push(d);if(currentType==="maintenance")store.maintenance.push(d);if(currentType==="fuel"){d.total=(Number(d.litres)*Number(d.price)).toFixed(3);store.fuel.push(d)}if(currentType==="expense")store.expenses.push(d);closeModal();e.target.reset();render();toast("Record saved in this browser session.")});
+function rows(id,arr,cols,empty){$(id).innerHTML=arr.length?arr.slice().reverse().map(x=>`<tr>${cols.map(c=>`<td>${c(x)}</td>`).join("")}</tr>`).join(""):`<tr><td colspan="8" class="empty">${empty}</td></tr>`}
+function render(){
+$("statVehicles").textContent=String(store.vehicles.length).padStart(2,"0");
+const allSpend=store.expenses.reduce((s,x)=>s+Number(x.amount||0),0)+store.fuel.reduce((s,x)=>s+Number(x.total||0),0)+store.maintenance.reduce((s,x)=>s+Number(x.cost||0),0);
+$("statSpend").textContent=money(allSpend);$("totalSpend").textContent=money(allSpend);$("statFuel").textContent=String(store.fuel.length).padStart(2,"0");$("statService").textContent=String(store.maintenance.length).padStart(2,"0");
+const v=store.vehicles[0];$("featuredName").textContent=v?`${v.year||""} ${v.name}`.trim():"Your first vehicle";$("featuredMeta").textContent=v?`${v.make||""} · ${v.type||"Vehicle"} · ${v.odometer?Number(v.odometer).toLocaleString()+" km":"Odometer not set"}`:"Add a vehicle to get started";
+$("garageCount").textContent=store.vehicles.length+" VEHICLE"+(store.vehicles.length===1?"":"S");
+rows("garageRows",store.vehicles,[x=>`<b>${x.name}</b>`,x=>x.year||"—",x=>x.type||"—",x=>x.odometer?Number(x.odometer).toLocaleString()+" km":"—",()=>'<span class="pill">ACTIVE</span>'],"No vehicles yet.");
+rows("maintenanceRows",store.maintenance,[x=>x.date,x=>x.vehicle,x=>x.service,x=>x.odometer?Number(x.odometer).toLocaleString()+" km":"—",x=>money(x.cost)],"No maintenance records yet.");
+rows("fuelRows",store.fuel,[x=>x.date,x=>x.vehicle,x=>Number(x.litres).toFixed(1)+" L",x=>money(x.price),x=>money(x.total)],"No fuel entries yet.");
+rows("expenseRows",store.expenses,[x=>x.date,x=>x.vehicle,x=>x.category,x=>x.description,moneyCell],"No expenses yet.");
+function moneyCell(x){return money(x.amount)}
+let acts=[...store.maintenance.map(x=>({title:x.service,detail:"Maintenance · "+x.vehicle,date:x.date,cost:x.cost,mark:"⚙"})),...store.fuel.map(x=>({title:"Fuel fill-up",detail:x.litres+" L · "+x.vehicle,date:x.date,cost:x.total,mark:"⛽"})),...store.expenses.map(x=>({title:x.description,detail:x.category+" · "+x.vehicle,date:x.date,cost:x.amount,mark:"↗"}))].sort((a,b)=>b.date.localeCompare(a.date));
+$("activity").innerHTML=acts.length?acts.slice(0,6).map(a=>`<div class="activity-row"><div class="activity-mark">${a.mark}</div><div><b>${a.title}</b><small>${a.detail} · ${a.date}</small></div><div class="activity-cost">${money(a.cost)}</div></div>`).join(""):'<div class="empty">Your activity will appear here as you add records.</div>';
+$("avgFuel").textContent=money(store.fuel.length?store.fuel.reduce((s,x)=>s+Number(x.total),0)/store.fuel.length:0);
+const cats={};store.expenses.forEach(x=>cats[x.category]=(cats[x.category]||0)+Number(x.amount));const max=Math.max(1,...Object.values(cats));
+$("categoryBars").innerHTML=Object.keys(cats).length?Object.entries(cats).map(([k,val])=>`<div style="padding:10px 0"><div style="display:flex;justify-content:space-between;font-size:12px;margin-bottom:7px"><b>${k}</b><span>${money(val)}</span></div><div style="height:7px;background:#252b34;border-radius:20px;overflow:hidden"><div style="height:100%;width:${val/max*100}%;background:linear-gradient(90deg,#a91929,#ff4655);border-radius:20px"></div></div></div>`).join(""):'<div class="empty">Add expenses to see your breakdown.</div>';
+$("docList").innerHTML=["Insurance details","Registration / vehicle licence","Warranty information","Service invoices","Ownership documents"].map((x,i)=>`<div class="activity-row"><div class="activity-mark">▤</div><div><b>${x}</b><small>Checklist item ${i+1} · Store securely outside this demo</small></div><div class="activity-cost muted">Not added</div></div>`).join("");
+}
+function toast(msg){$("toast").textContent=msg;$("toast").classList.add("show");setTimeout(()=>$("toast").classList.remove("show"),2400)}
+render();
+</script>
+</body>
+</html>
